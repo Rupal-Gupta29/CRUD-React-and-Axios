@@ -6,6 +6,7 @@ const PostContextProvider = ({ children }) => {
   const [post, setPost] = useState({
     title: "",
     body: "",
+    id: "",
   });
   const [postBeingEditted, setPostBeingEditted] = useState(false);
 

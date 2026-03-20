@@ -9,7 +9,6 @@ const PostList = () => {
   async function getPosts() {
     try {
       const response = await getPostsApi();
-      console.log("response", response);
       if (response.status === 200) {
         setPostList(response.data);
       }

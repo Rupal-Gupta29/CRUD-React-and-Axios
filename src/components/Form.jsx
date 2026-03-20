@@ -1,5 +1,5 @@
 import { useContext } from "react";
-import { addPostApi } from "../api/postApi";
+import { addPostApi, editPostApi } from "../api/postApi";
 import { PostContext } from "../context/PostContextProvider";
 
 const Form = () => {
@@ -22,15 +22,31 @@ const Form = () => {
 
       if (response.status === 201) {
         setPostList([...postList, { ...response.data }]);
-        setPost({ title: "", body: "" });
+        setPost({ title: "", body: "", id: "" });
       }
     } catch (err) {
       console.log("Error in adding post:", err);
     }
   };
 
-  const handleEdittedPost = () => {
-    console.log("rupal");
+  const handleEdittedPost = async () => {
+    try {
+      const response = await editPostApi(post.id, post);
+      if (response.status === 200) {
+        let updatedList = postList.map((postItem) => {
+          return postItem.id === post.id ? response.data : postItem;
+        });
+        setPostList(updatedList);
+        setPost({
+          title: "",
+          body: "",
+          id: "",
+        });
+        setPostBeingEditted(false);
+      }
+    } catch (err) {
+      console.log("Error in updating the post: ", err);
+    }
   };
 
   return (

@@ -15,7 +15,6 @@ const PostCard = ({ postData }) => {
         );
         setPostList(updatedPostList);
       }
-      console.log(response);
     } catch (err) {
       console.log("Error in deleting the post: ", err);
     }
