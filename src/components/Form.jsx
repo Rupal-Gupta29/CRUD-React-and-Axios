@@ -4,29 +4,35 @@ import { PostContext } from "../context/PostContextProvider";
 
 const Form = () => {
   const {
-    posts,
-    setPosts,
-    newPost,
-    setNewPost,
+    postList,
+    setPostList,
+    post,
+    setPost,
+    postBeingEditted,
+    setPostBeingEditted,
   } = useContext(PostContext);
 
   const handleChange = (e) => {
-    setNewPost({ ...newPost, [e.target.name]: e.target.value });
+    setPost({ ...post, [e.target.name]: e.target.value });
   };
 
   const handleAddPost = async () => {
     try {
-      const response = await addPostApi(newPost);
-      console.log("add", response);
+      const response = await addPostApi(post);
+
       if (response.status === 201) {
-        setPosts([...posts, { ...response.data }]);
-        setNewPost({ title: "", body: "" });
+        setPostList([...postList, { ...response.data }]);
+        setPost({ title: "", body: "" });
       }
     } catch (err) {
       console.log("Error in adding post:", err);
     }
   };
-  
+
+  const handleEdittedPost = () => {
+    console.log("rupal");
+  };
+
   return (
     <div className="flex items-center gap-4 p-4">
       <input
@@ -34,7 +40,7 @@ const Form = () => {
         name="title"
         placeholder="Enter title"
         className="w-64 rounded-md border border-gray-300 px-4 py-2 outline-none focus:ring-2 focus:ring-blue-500"
-        value={newPost.title}
+        value={post.title}
         onChange={handleChange}
       />
 
@@ -43,16 +49,16 @@ const Form = () => {
         name="body"
         placeholder="Enter description"
         className="w-80 rounded-md border border-gray-300 px-4 py-2 outline-none focus:ring-2 focus:ring-blue-500"
-        value={newPost.body}
+        value={post.body}
         onChange={handleChange}
       />
 
       <button
         type="submit"
         className="rounded-md bg-blue-600 px-5 py-2 text-white hover:bg-blue-700"
-        onClick={handleAddPost}
+        onClick={postBeingEditted ? handleEdittedPost : handleAddPost}
       >
-       Add
+        {postBeingEditted ? "Edit" : "Add"}
       </button>
     </div>
   );

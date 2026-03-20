@@ -2,22 +2,22 @@ import React, { createContext, useState } from "react";
 
 export const PostContext = createContext();
 const PostContextProvider = ({ children }) => {
-  const [posts, setPosts] = useState([]);
-  const [newPost, setNewPost] = useState({
+  const [postList, setPostList] = useState([]);
+  const [post, setPost] = useState({
     title: "",
     body: "",
   });
-  const [postBeingEdited, SetPostBeingEdited] = useState(false);
+  const [postBeingEditted, setPostBeingEditted] = useState(false);
 
   return (
     <PostContext.Provider
       value={{
-        posts,
-        setPosts,
-        newPost,
-        setNewPost,
-        postBeingEdited,
-        SetPostBeingEdited,
+        postList,
+        setPostList,
+        post,
+        setPost,
+        postBeingEditted,
+        setPostBeingEditted,
       }}
     >
       {children}

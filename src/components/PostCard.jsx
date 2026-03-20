@@ -3,19 +3,17 @@ import { deletePostApi, editPostApi } from "../api/postApi";
 import { PostContext } from "../context/PostContextProvider";
 
 const PostCard = ({ postData }) => {
-  const {
-    posts,
-    setPosts,
-    newPost,
-    setNewPost,
-  } = useContext(PostContext);
+  const { postList, setPostList, setPost, setPostBeingEditted } =
+    useContext(PostContext);
 
   const handleDeletePost = async () => {
     try {
       const response = await deletePostApi(postData.id);
       if (response.status === 200) {
-        let updatedPosts = posts.filter((post) => post.id !== postData.id);
-        setPosts(updatedPosts);
+        let updatedPostList = postList.filter(
+          (post) => post.id !== postData.id,
+        );
+        setPostList(updatedPostList);
       }
       console.log(response);
     } catch (err) {
@@ -23,6 +21,10 @@ const PostCard = ({ postData }) => {
     }
   };
 
+  const handleEditPost = () => {
+    setPostBeingEditted(true);
+    setPost(postData);
+  };
 
   return (
     <div className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
@@ -34,7 +36,7 @@ const PostCard = ({ postData }) => {
       <div className="mt-4 flex gap-3">
         <button
           className="rounded-md bg-yellow-500 px-4 py-2 text-white hover:bg-yellow-600"
-          // onClick={handleEditPost}
+          onClick={handleEditPost}
         >
           Edit
         </button>
