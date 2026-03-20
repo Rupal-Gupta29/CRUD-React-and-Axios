@@ -1,3 +1,36 @@
+# Post CRUD App
+
+A simple CRUD application built with React to add, view, edit, and delete posts. The main purpose of this project is to learn how to work with APIs using Axios.
+
+## Features
+
+- Add a new post
+- View all posts
+- Edit existing posts
+- Delete posts
+- Responsive card layout
+- API handling with Axios
+
+## Tech Stack
+
+- React
+- Vite
+- Tailwind CSS
+- Axios
+- Context API
+
+## Purpose
+
+This project was built to practice CRUD operations and understand how to use Axios for API requests in a React application.
+
+## Getting Started
+
+1. Install dependencies  
+   `npm install`
+
+2. Start the development server  
+   `npm run dev`
+
 # React + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
